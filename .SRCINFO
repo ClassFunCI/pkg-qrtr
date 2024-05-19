@@ -1,17 +1,18 @@
 pkgbase = qrtr
 	pkgdesc = Userspace reference for net/qrtr in the Linux kernel
-	pkgver = r95.d0d471c
-	pkgrel = 1
-	url = https://github.com/andersson/qrtr
+	pkgver = r112.8f9b2bc
+	pkgrel = 2
+	url = https://github.com/linux-msm/qrtr
 	arch = aarch64
 	groups = qcom-icnss-wlan
 	license = BSD-3-Clause
 	makedepends = git
-	makedepends = make
+	makedepends = meson
+	makedepends = ninja
 	makedepends = gcc
 	depends = glibc
 	provides = qrtr
-	source = git+https://github.com/andersson/qrtr
+	source = git+https://gitea.classfun.cn:4443/mirrors/qrtr.git
 	md5sums = SKIP
 
 pkgname = qrtr

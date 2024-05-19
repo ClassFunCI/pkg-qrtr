@@ -4,15 +4,15 @@
 pkgname="qrtr"
 pkgdesc="Userspace reference for net/qrtr in the Linux kernel"
 pkgver=r112.8f9b2bc
-pkgrel=1
+pkgrel=2
 arch=("aarch64")
-url="https://github.com/linux-msm/$pkgname"
+url="https://github.com/linux-msm/qrtr"
 license=("BSD-3-Clause")
 groups=("qcom-icnss-wlan")
 depends=("glibc")
 makedepends=("git" "meson" "ninja" "gcc")
 provides=("$pkgname")
-source=("git+$url")
+source=("git+https://gitea.classfun.cn:4443/mirrors/qrtr.git")
 md5sums=("SKIP")
 
 pkgver() {
