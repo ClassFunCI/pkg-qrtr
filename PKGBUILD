@@ -3,8 +3,8 @@
 
 pkgname="qrtr"
 pkgdesc="Userspace reference for net/qrtr in the Linux kernel"
-pkgver=r112.8f9b2bc
-pkgrel=2
+pkgver=r115.ef44ad1
+pkgrel=1
 arch=("aarch64")
 url="https://github.com/linux-msm/qrtr"
 license=("BSD-3-Clause")
