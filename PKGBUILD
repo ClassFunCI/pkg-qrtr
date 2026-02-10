@@ -1,33 +1,31 @@
-# Maintainer: Jami Kettunen <jami.kettunen@protonmail.com>
-# Maintainer: BigfootACA <bigfoot@classfun.cn>
+# Maintainer: Super Tecno Gym <banana@grrlz.net>
+# Contributor: Sam Day <me@samcday.com>
 
 pkgname="qrtr"
 pkgdesc="Userspace reference for net/qrtr in the Linux kernel"
-pkgver=r115.ef44ad1
+pkgver=1.2
 pkgrel=1
-arch=("aarch64" "armv7h")
+arch=(aarch64 x86_64)
 url="https://github.com/linux-msm/qrtr"
 license=("BSD-3-Clause")
-groups=("qcom-icnss-wlan")
-depends=("glibc")
-makedepends=("git" "meson" "ninja" "gcc")
-provides=("$pkgname")
-source=("git+https://gitea.classfun.cn:4443/mirrors/qrtr.git")
-md5sums=("SKIP")
-
-pkgver() {
-	cd "$pkgname"
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-}
+conflicts=("${pkgname%-git}")
+groups=(qcom-icnss-wlan)
+_srcname="${pkgname}-${pkgver}"
+source=("${_srcname}.tar.gz::https://github.com/linux-msm/qrtr/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('7a82bf80246fe71287b13c66c0466208822e8337fcd4aaf302eee6c5fcb48a52')
+makedepends=(meson)
 
 build() {
-	cd "$pkgname"
-	arch-meson . build
-	ninja -C build
+        cd "$_srcname"
+
+        mkdir -p build
+        meson setup build --prefix=/usr
+        meson compile -C build
 }
 
 package() {
-	cd "$pkgname"
-	DESTDIR="$pkgdir/" ninja -C build install
-	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+        cd "$_srcname"
+
+        meson install -C build --destdir "$pkgdir"
+        install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/COPYING
 }
