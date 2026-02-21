@@ -4,19 +4,28 @@
 pkgname="qrtr"
 pkgdesc="Userspace reference for net/qrtr in the Linux kernel"
 pkgver=1.2
-pkgrel=1
-arch=(aarch64 x86_64)
+pkgrel=2
+arch=(aarch64 armv7h x86_64)
 url="https://github.com/linux-msm/qrtr"
 license=("BSD-3-Clause")
 conflicts=("${pkgname%-git}")
 groups=(qcom-icnss-wlan)
-_srcname="${pkgname}-${pkgver}"
-source=("${_srcname}.tar.gz::https://github.com/linux-msm/qrtr/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7a82bf80246fe71287b13c66c0466208822e8337fcd4aaf302eee6c5fcb48a52')
+source=("git+https://gitea.classfun.cn:4443/mirrors/qrtr.git")
+md5sums=("SKIP")
 makedepends=(meson)
 
+prepare() {
+	cd "$pkgname"
+	git checkout $(git describe --tags --abbrev=0)
+}
+
+pkgver() {
+	cd "$pkgname"
+	git describe --tags --abbrev=0 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
 build() {
-        cd "$_srcname"
+        cd "$pkgname"
 
         mkdir -p build
         meson setup build --prefix=/usr
@@ -24,7 +33,7 @@ build() {
 }
 
 package() {
-        cd "$_srcname"
+        cd "$pkgname"
 
         meson install -C build --destdir "$pkgdir"
         install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/COPYING
